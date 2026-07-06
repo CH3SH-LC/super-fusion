@@ -31,6 +31,18 @@ rather not run a random binary, build it yourself or run from source below.
 - Drag PDFs straight in from File Explorer.
 - Save the whole arrangement as a `.sfusion` project and reopen it later.
 
+## Why not just use Acrobat or PDFsam?
+
+Fair question — they exist and they work. Acrobat's Combine and
+[PDFsam](https://pdfsam.org/) both drop a bookmark per file when they merge, and
+paid tools like PDF Combine Pro can even build a bookmark tree out of your folder
+structure. But none of them let me do the one thing I actually wanted: drag files
+into the exact order and nesting I need, tick the ones that deserve a bookmark,
+and have the outline just follow — no laying files out into folders first, no
+hand-building the bookmark tree afterward. For submittals, where I'm doing this
+over and over, that arrange-and-go loop is the whole point, so I built the narrow
+tool instead of fighting a general-purpose one.
+
 ## Running from source
 
 Needs Python 3.10+ on Windows.
