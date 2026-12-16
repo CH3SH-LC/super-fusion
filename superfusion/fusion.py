@@ -26,12 +26,17 @@ def fuse(entries, output, cancel, log):
     out_doc = fitz.open()
     try:
         toc = []
+        parents = []  # list depths of the bookmarked rows above this one
         page_offset = 0
 
         for entry in entries:
             if cancel.is_set():
                 log("err", "  Cancelled — nothing was saved.")
                 return None
+            # The outline can't skip levels, so only bookmarked ancestors count:
+            # a child of an unticked or missing file moves up to the next one.
+            while parents and parents[-1] >= entry["level"]:
+                parents.pop()
             path = entry["path"]
             if not os.path.isfile(path):
                 log("err", f"  Not found: {path}")
@@ -40,7 +45,8 @@ def fuse(entries, output, cancel, log):
             if entry["bookmark"]:
                 title = clean_title(entry["title"])
                 log("", f"    bookmark: {title!r}")
-                toc.append([entry["level"], title, page_offset + 1])
+                parents.append(entry["level"])
+                toc.append([len(parents), title, page_offset + 1])
             src = fitz.open(path)
             out_doc.insert_pdf(src)
             page_offset += len(src)
